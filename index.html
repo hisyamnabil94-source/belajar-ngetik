@@ -461,11 +461,13 @@ function showResult(o){closeRes(1);let n=0;
  $$('.stt b').forEach((b,j)=>cnt(b,+b.dataset.to,1000+j*110,b.dataset.s));
  $('#bc').onclick=()=>RES.close();$('#ba').onclick=()=>RES.again();
  if(o.send)$('#sb').onclick=()=>{const nm=$('#nm').value.trim();if(!nm){$('#nm').focus();return}cfg.name=nm;$('#nm0').value=nm;save();const b=$('#sb');b.disabled=true;b.textContent='Mengirim...';
-        const API_URL = 'TEMPEL_URL_WEB_APP_KAMU_DI_SINI';
+              const API_URL = 'https://script.google.com/macros/s/AKfycbyMPQI6oQ4ayehWliKI3D0bCmV68GyuAT7CeII-PrMzExlRa8Hlbt_fFkBUGlLZC2MctA/exec';
       fetch(API_URL, {
         method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ name: nm, wpm: o.send.wpm, acc: o.send.acc, mode: o.send.mode })
       })
+
       .then(res => res.json())
       .then(r => { b.textContent = 'Terkirim!'; drawBoard(r); })
       .catch(() => { b.disabled = false; b.textContent = 'Gagal, coba lagi'; });
@@ -499,7 +501,7 @@ const EMPTY=t=>`<li><span class="rk">!</span><span>${t}</span><span></span><em><
 function drawBoard(rows){if(tab!=='global')return;$('#lb').innerHTML=rows.length?rows.map((r,k)=>`<li><span class="rk">${k+1}</span><span>${esc(r.n)}</span><span>${r.a}% · ${esc(r.m||'')}</span><em>${r.w}</em></li>`).join(''):EMPTY('Belum ada skor. Jadi yang pertama!')}
 function loadBoard(){const L=$('#lb');if(tab==='me'){const h=store.get('hist',[]).slice(-30).reverse();L.innerHTML=h.length?h.map((r,k)=>`<li><span class="rk">${h.length-k}</span><span>${new Date(r.t).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span><span>${r.acc}% · ${esc(r.mode)}</span><em>${r.wpm}</em></li>`).join(''):EMPTY('Belum ada riwayat. Yuk ngetik dulu.');return}
  L.innerHTML=EMPTY('Memuat peringkat...');
-     const API_URL = 'TEMPEL_URL_WEB_APP_KAMU_DI_SINI';
+     const API_URL = 'https://script.google.com/macros/s/AKfycbyMPQI6oQ4ayehWliKI3D0bCmV68GyuAT7CeII-PrMzExlRa8Hlbt_fFkBUGlLZC2MctA/exec';
     fetch(API_URL)
       .then(res => res.json())
       .then(drawBoard)
